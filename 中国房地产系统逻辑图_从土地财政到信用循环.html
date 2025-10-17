@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中国房地产系统逻辑图：从土地财政到信用循环</title>
+<style>
+  :root{
+    --bg:#0b1020;
+    --card:#121a34;
+    --ink:#e8ecff;
+    --muted:#b9c2e6;
+    --accent:#6aa7ff;
+    --accent2:#ffb86b;
+    --green:#7cd992;
+    --red:#ff6b6b;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: "Noto Sans SC","PingFang SC","Microsoft YaHei","Heiti SC",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    background: linear-gradient(180deg,#0a0f22,#0b1340);
+    color:var(--ink);
+  }
+  header{
+    padding:24px 16px 8px;
+    text-align:center;
+  }
+  h1{
+    margin:0 0 6px;
+    font-size: clamp(20px,3.6vw,34px);
+    letter-spacing: .02em;
+  }
+  .subtitle{
+    color:var(--muted);
+    font-size: clamp(12px,2.6vw,14px);
+  }
+  .container{
+    max-width: 1100px;
+    margin: 14px auto 28px;
+    padding: 0 12px 20px;
+  }
+  .legend, .notes{
+    background: var(--card);
+    border:1px solid rgba(255,255,255,.06);
+    border-radius:16px;
+    padding:14px 16px;
+    margin: 12px 0 18px;
+    box-shadow: 0 10px 30px rgba(3,8,40,.25);
+  }
+  .legend h3, .notes h3{ margin:0 0 8px; font-size: 16px; color:#d6ddff; }
+  .legend ul, .notes ul{ margin:8px 0 0 18px; line-height:1.65 }
+  .board{
+    position:relative;
+    background: radial-gradient(1200px 600px at 50% -200px, rgba(106,167,255,.18), transparent 60%),
+                linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01));
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:18px;
+    padding: 16px;
+    min-height: 680px;
+    overflow: hidden;
+  }
+  .lane{
+    display:grid;
+    grid-template-columns: 1fr;
+    gap:8px;
+    margin: 10px 0 18px;
+  }
+  .lane-title{
+    font-weight:600;
+    color:#d6ddff;
+    letter-spacing:.04em;
+    margin: 6px 0 2px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .pill{
+    display:inline-flex; align-items:center; gap:8px;
+    background: rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.1);
+    padding:8px 10px;
+    border-radius:12px;
+    font-size:13px; color:var(--muted);
+  }
+  .row{
+    display:grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap:10px;
+  }
+  .card{
+    background: var(--card);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:16px;
+    padding:12px 12px 10px;
+    box-shadow: 0 8px 26px rgba(3,8,40,.24);
+    min-height: 110px;
+  }
+  .card h4{ margin:0 0 6px; font-size:15px; color:#e9f0ff }
+  .tags{
+    display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;
+  }
+  .tag{
+    font-size:12px; color:#d8defb;
+    background: rgba(106,167,255,.12);
+    border:1px solid rgba(106,167,255,.35);
+    padding:4px 8px; border-radius:999px;
+  }
+  .tag.alt{
+    background: rgba(255,184,107,.12);
+    border-color: rgba(255,184,107,.35);
+  }
+  .tag.ok{
+    background: rgba(124,217,146,.12);
+    border-color: rgba(124,217,146,.35);
+  }
+  .tag.warn{
+    background: rgba(255,107,107,.12);
+    border-color: rgba(255,107,107,.35);
+  }
+  svg.connect{
+    position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,.35));
+  }
+  .foot{ margin-top:14px; color:var(--muted); font-size:12px; text-align:center; }
+  @media (max-width: 860px){ .row{ grid-template-columns: repeat(6, 1fr); } }
+  @media (max-width: 560px){ .row{ grid-template-columns: repeat(4, 1fr); } .card{ min-height: 120px; } }
+</style>
+</head>
+<body>
+  <header>
+    <h1>中国房地产系统逻辑图：从土地财政到信用循环</h1>
+    <div class="subtitle">上层（地方政府）—中层（房地产开发商）—下层（居民、银行与资本市场）｜资金流与信用流示意</div>
+  </header>
+
+  <div class="container">
+    <section class="legend">
+      <h3>图例 / 关键词</h3>
+      <ul>
+        <li><b>土地财政：</b> 以出让地块（使用权）和相关税费为财政收入与融资抵押的核心机制。</li>
+        <li><b>房企金融化：</b> 通过拿地溢价、预售款、抵押、ABS/REITs 等手段，把“未来现金流”变成“当下现金流”。</li>
+        <li><b>信用循环：</b> 居民按揭 → 房企回款 → 地方财政与债务周转 → 银行资产扩张 → 再贷出。</li>
+        <li><b>脆弱环节：</b> 销售下滑、融资收紧、项目停滞 → 信用链条断裂（“保交楼”等应急政策介入）。</li>
+      </ul>
+    </section>
+
+    <section class="board" id="board">
+      <div class="lane">
+        <div class="lane-title">上层｜地方政府 &amp; 政策体系 <span class="pill">土地出让 · 财政/债务 · 城投平台</span></div>
+        <div class="row">
+          <div class="card" style="grid-column: span 4" id="gov1">
+            <h4>财政与债务</h4>
+            <div class="tags">
+              <span class="tag">土地出让金</span><span class="tag">一般/专项债</span><span class="tag">城投平台</span><span class="tag alt">土地抵押</span>
+            </div>
+          </div>
+          <div class="card" style="grid-column: span 4" id="gov2">
+            <h4>土地储备与供给</h4>
+            <div class="tags">
+              <span class="tag">土地储备中心</span><span class="tag">供需节奏</span><span class="tag">招拍挂</span>
+            </div>
+          </div>
+          <div class="card" style="grid-column: span 4" id="gov3">
+            <h4>监管与兜底</h4>
+            <div class="tags">
+              <span class="tag">三道红线</span><span class="tag">保交楼</span><span class="tag ok">纾困基金</span><span class="tag">白名单/项目贷</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lane">
+        <div class="lane-title">中层｜房地产开发商 <span class="pill">融资中介 · 资源配置者 · 城市化叙事制造者</span></div>
+        <div class="row">
+          <div class="card" style="grid-column: span 4" id="dev1">
+            <h4>拿地与杠杆</h4>
+            <div class="tags">
+              <span class="tag">高溢价拿地</span><span class="tag">股/债/表外</span><span class="tag">并购/合作</span>
+            </div>
+          </div>
+          <div class="card" style="grid-column: span 4" id="dev2">
+            <h4>预售与抵押</h4>
+            <div class="tags">
+              <span class="tag">预售回款</span><span class="tag">在建工程抵押</span><span class="tag">信托/非标</span>
+            </div>
+          </div>
+          <div class="card" style="grid-column: span 4" id="dev3">
+            <h4>资产证券化</h4>
+            <div class="tags">
+              <span class="tag">ABS/CMBS</span><span class="tag">REITs（试点）</span><span class="tag">物管/租赁</span>
+            </div>
+          </div>
+          <div class="card" style="grid-column: span 6" id="dev4">
+            <h4>转型方向</h4>
+            <div class="tags">
+              <span class="tag ok">城市更新/代建</span><span class="tag ok">保障房/租赁住房</span><span class="tag ok">产业园区运营</span><span class="tag">轻资产业务</span>
+            </div>
+          </div>
+          <div class="card" style="grid-column: span 6" id="dev5">
+            <h4>系统脆弱点</h4>
+            <div class="tags">
+              <span class="tag warn">销售下滑</span><span class="tag warn">融资收紧</span><span class="tag warn">资金链断裂</span><span class="tag warn">信用收缩</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lane">
+        <div class="lane-title">下层｜居民 · 银行 · 资本市场 <span class="pill">终端资金供给与风险承接</span></div>
+        <div class="row">
+          <div class="card" style="grid-column: span 4" id="pop1">
+            <h4>居民（购房者）</h4>
+            <div class="tags">
+              <span class="tag">首付/按揭</span><span class="tag">置换/改善</span><span class="tag">资产保值</span>
+            </div>
+          </div>
+          <div class="card" style="grid-column: span 4" id="bank1">
+            <h4>银行与影子银行</h4>
+            <div class="tags">
+              <span class="tag">开发贷/按揭贷</span><span class="tag">同业/理财</span><span class="tag">信托/非标</span>
+            </div>
+          </div>
+          <div class="card" style="grid-column: span 4" id="cap1">
+            <h4>资本市场</h4>
+            <div class="tags">
+              <span class="tag">债券/ABS</span><span class="tag">REITs</span><span class="tag">股权融资</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <svg class="connect" viewBox="0 0 1100 700" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <marker id="arrowA" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+            <path d="M0,0 L9,3 L0,6 Z" fill="url(#gradA)"/>
+          </marker>
+          <linearGradient id="gradA" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#6aa7ff" stop-opacity="0.0"/>
+            <stop offset="100%" stop-color="#6aa7ff" stop-opacity="0.95"/>
+          </linearGradient>
+          <marker id="arrowB" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+            <path d="M0,0 L9,3 L0,6 Z" fill="#ffb86b"/>
+          </marker>
+          <marker id="arrowC" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+            <path d="M0,0 L9,3 L0,6 Z" fill="#7cd992"/>
+          </marker>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+            <feMerge>
+              <feMergeNode in="coloredBlur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+        </defs>
+        <path d="M180,150 C220,200 300,240 370,285" stroke="url(#gradA)" stroke-width="3" fill="none" marker-end="url(#arrowA)" filter="url(#glow)"/>
+        <text x="245" y="210" fill="#a9c7ff" font-size="12">出让土地/招拍挂</text>
+        <path d="M390,300 C320,260 240,220 180,180" stroke="#ffb86b" stroke-width="2.6" fill="none" marker-end="url(#arrowB)" opacity=".9"/>
+        <text x="250" y="255" fill="#ffd9a8" font-size="12">出让金/税费回流</text>
+        <path d="M210,520 C360,470 440,420 520,360" stroke="#7cd992" stroke-width="3" fill="none" marker-end="url(#arrowC)" filter="url(#glow)"/>
+        <text x="320" y="465" fill="#b7f0c6" font-size="12">预售/首付/按揭回款</text>
+        <path d="M540,520 C560,470 560,430 560,380" stroke="#6aa7ff" stroke-width="3" fill="none" marker-end="url(#arrowA)" filter="url(#glow)"/>
+        <text x="562" y="455" fill="#a9c7ff" font-size="12">开发贷/流动资金</text>
+        <path d="M580,360 C590,420 600,470 620,520" stroke="#ffb86b" stroke-width="2.6" fill="none" marker-end="url(#arrowB)" opacity=".9"/>
+        <text x="600" y="425" fill="#ffd9a8" font-size="12">在建工程/土地抵押</text>
+        <path d="M720,360 C800,420 900,470 940,520" stroke="#a78bfa" stroke-width="3" fill="none" marker-end="url(#arrowA)"/>
+        <text x="800" y="415" fill="#cbb8ff" font-size="12">ABS/CMBS/REITs发行</text>
+        <path d="M760,150 C760,220 760,300 700,360" stroke="#ffd166" stroke-width="2.6" fill="none" marker-end="url(#arrowB)" opacity=".9"/>
+        <text x="718" y="220" fill="#ffe199" font-size="12">监管框架/政策性支持</text>
+      </svg>
+
+      <div class="foot">注：本图为机制示意，非实际项目流程图；仅用于理解“土地财政—房企金融化—信用循环”的系统关系。</div>
+    </section>
+
+    <section class="notes">
+      <h3>阅读提示</h3>
+      <ul>
+        <li><b>“房企 = 土地管理商”</b>：开发商的核心能力在于把土地的潜在价值“现金化”，并在政府—金融—居民之间协调资金与预期。</li>
+        <li><b>信用链条的关键节点</b>：销售与价格预期 → 预售回款与按揭审批 → 房企现金流 → 政府财政与债务周转 → 银行资产扩张。</li>
+        <li><b>风险与政策接口</b>：当销售/融资受阻，链条收缩，“保交楼”“白名单”“纾困基金”等政策作为外部能量介入，维持系统稳定。</li>
+        <li><b>转型方向</b>：从“高杠杆拿地+快周转开发”转向“城市更新、代建与保障房、REITs资产化、产业园区运营”等更可持续的低杠杆模式。</li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>
